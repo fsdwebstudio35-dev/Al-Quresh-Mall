@@ -1,0 +1,378 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif-luxury: "Playfair Display", Georgia, serif;
+  --font-script-luxury: "Great Vibes", cursive;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: hidden;
+    max-width: 100%;
+    scroll-behavior: smooth;
+  }
+}
+
+.font-serif-luxury {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.font-script-luxury {
+  font-family: "Great Vibes", cursive;
+}
+
+/* ---- Animorio-Inspired Scroll, Kinetic Text & Micro-Motion System ---- */
+.scroll-reveal,
+.scroll-reveal-zoom,
+.scroll-reveal-curtain,
+.scroll-reveal-left,
+.scroll-reveal-right,
+.scroll-reveal-tilt,
+.scroll-reveal-wipe,
+.scroll-img-reveal {
+  will-change: opacity, transform;
+  transition-property: opacity, transform;
+  transition-duration: 700ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0) scale(0.98);
+}
+
+.scroll-reveal-zoom {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0) scale(0.94);
+}
+
+.scroll-reveal-curtain {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(1.03);
+}
+
+.scroll-reveal-wipe {
+  opacity: 0;
+  transform: translate3d(-24px, 16px, 0) scale(0.98);
+}
+
+.scroll-reveal-tilt {
+  opacity: 0;
+  transform: perspective(1000px) translate3d(0, 32px, 0) rotateX(6deg) scale(0.96);
+  transform-origin: center bottom;
+}
+
+.scroll-reveal-left {
+  opacity: 0;
+  transform: translate3d(-32px, 0, 0) scale(0.98);
+}
+
+.scroll-reveal-right {
+  opacity: 0;
+  transform: translate3d(32px, 0, 0) scale(0.98);
+}
+
+/* Keep scroll-img-reveal visibly rendered with soft scale settle (never invisible at opacity 0) */
+.scroll-img-reveal:not(.is-visible) {
+  opacity: 1;
+  transform: translate3d(0, 12px, 0) scale(0.96);
+}
+
+.scroll-img-reveal {
+  transition-duration: 650ms;
+}
+
+.scroll-reveal.is-visible,
+.scroll-reveal-zoom.is-visible,
+.scroll-reveal-curtain.is-visible,
+.scroll-reveal-wipe.is-visible,
+.scroll-reveal-left.is-visible,
+.scroll-reveal-right.is-visible,
+.scroll-reveal-tilt.is-visible {
+  opacity: 1;
+  transform: perspective(1000px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+}
+
+.scroll-img-reveal.is-visible:not(.reveal-done) {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* Clear GPU hints and custom transition once finished so hover effects stay snappy */
+.scroll-reveal.reveal-done,
+.scroll-reveal-zoom.reveal-done,
+.scroll-reveal-curtain.reveal-done,
+.scroll-reveal-wipe.reveal-done,
+.scroll-reveal-tilt.reveal-done,
+.scroll-reveal-left.reveal-done,
+.scroll-reveal-right.reveal-done,
+.scroll-img-reveal.reveal-done {
+  will-change: auto;
+}
+
+.scroll-img-reveal.reveal-done {
+  transition-property: transform, opacity;
+  transition-duration: 280ms;
+  transition-delay: 0ms;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Kinetic Masked Headline Word / Line Reveal */
+.kinetic-word-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.kinetic-word-inner {
+  display: inline-block;
+  transform: translate3d(0, 112%, 0) rotate(2.5deg);
+  opacity: 0;
+  transition: transform 760ms cubic-bezier(0.16, 1, 0.3, 1), opacity 520ms ease;
+  transition-delay: var(--word-delay, 0ms);
+}
+
+.kinetic-text-visible .kinetic-word-inner {
+  transform: translate3d(0, 0%, 0) rotate(0deg);
+  opacity: 1;
+}
+
+/* Infinite Smooth Marquee Ticker (Animorio-style) */
+@keyframes animorioMarqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes animorioMarqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animorio-marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: animorioMarqueeLeft 34s linear infinite;
+  will-change: transform;
+}
+
+.animorio-marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: animorioMarqueeRight 38s linear infinite;
+  will-change: transform;
+}
+
+.animorio-marquee-wrap:hover .animorio-marquee-track-left,
+.animorio-marquee-wrap:hover .animorio-marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* Subtle Category Dock Entrance & Hero Ambient Float */
+@keyframes animorioDockRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.animorio-dock-item {
+  animation: animorioDockRise 520ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  animation-delay: var(--dock-delay, 0ms);
+}
+
+/* Tactile Card Hover Light Sheen */
+.animorio-card-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.animorio-card-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.38) 50%,
+    transparent 80%
+  );
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 650ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.animorio-card-sheen:hover::after {
+  transform: translate3d(120%, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-reveal,
+  .scroll-reveal-zoom,
+  .scroll-reveal-curtain,
+  .scroll-reveal-wipe,
+  .scroll-reveal-tilt,
+  .scroll-reveal-left,
+  .scroll-reveal-right,
+  .scroll-img-reveal,
+  .kinetic-word-inner,
+  .animorio-dock-item,
+  [data-scroll-reveal="true"] img {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .animorio-marquee-track-left,
+  .animorio-marquee-track-right {
+    animation: none !important;
+  }
+}
+
+@keyframes payCardShowcaseSpin {
+  0% {
+    opacity: 0;
+    transform: perspective(1200px) rotateY(-28deg) rotateX(10deg) translateY(24px) scale(0.84);
+  }
+  18% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(-12deg) rotateX(4deg) translateY(-6px) scale(1);
+  }
+  42% {
+    transform: perspective(1200px) rotateY(180deg) rotateX(3deg) translateY(-10px) scale(1.03);
+  }
+  68% {
+    transform: perspective(1200px) rotateY(360deg) rotateX(2deg) translateY(-4px) scale(1.02);
+  }
+  84% {
+    transform: perspective(1200px) rotateY(366deg) rotateX(0deg) translateY(-6px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateY(360deg) rotateX(0deg) translateY(0px) scale(1);
+  }
+}
+
+@keyframes payCardSheenSweep {
+  0%, 60% {
+    opacity: 0;
+    transform: translateX(-140%) skewX(-22deg);
+  }
+  72% {
+    opacity: 0.9;
+  }
+  92% {
+    opacity: 0.15;
+    transform: translateX(220%) skewX(-22deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(220%) skewX(-22deg);
+  }
+}
+
+@keyframes payCardBackGlow {
+  0%, 58% {
+    opacity: 0.25;
+    transform: scale(0.92);
+  }
+  74% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0.45;
+    transform: scale(1);
+  }
+}
+
+@keyframes payCardShadowPulse {
+  0%, 100% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: scaleX(0.84) scaleY(0.88);
+    opacity: 0.42;
+  }
+}
+
+@keyframes payWordmarkReveal {
+  0%, 66% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.92);
+    filter: blur(6px);
+  }
+  84% {
+    opacity: 1;
+    transform: translateY(0px) scale(1.04);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes payStarTwinkle {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(0.85) translateY(0px);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.2) translateY(-6px);
+  }
+}
+
+.pay-card-3d-wrapper {
+  transform-style: preserve-3d;
+  animation: payCardShowcaseSpin 3.2s cubic-bezier(0.25, 0.85, 0.3, 1) forwards;
+}
+
+.pay-card-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.pay-card-face-back {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(180deg);
+}
+
+.pay-card-sheen {
+  animation: payCardSheenSweep 3.2s ease-out forwards;
+}
+
+.pay-card-backglow {
+  animation: payCardBackGlow 3.2s ease-out forwards;
+}
+
+.pay-card-shadow {
+  animation: payCardShadowPulse 3.2s ease-in-out infinite;
+}
+
+.pay-wordmark-reveal {
+  animation: payWordmarkReveal 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+
